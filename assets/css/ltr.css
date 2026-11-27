@@ -1,0 +1,29 @@
+/* LTR mirror helpers + demo-only additions (Toy B-Click English demo) */
+.-left-6{left:calc(var(--spacing) * -6)}
+.-right-4{right:calc(var(--spacing) * -4)}
+.pl-6{padding-left:calc(var(--spacing) * 6)}
+.-rotate-3{rotate:-3deg}
+.focus\:left-4:focus{left:calc(var(--spacing) * 4)}
+
+/* English captions under real (Hebrew) screenshots */
+.shot-caption{padding:.85rem 1.1rem 1.05rem;border-top:2px solid var(--border);background:var(--card);font-size:.875rem;line-height:1.5;color:var(--muted-foreground);text-align:left}
+.shot-caption .shot-label{display:inline-block;margin-bottom:.35rem;font-family:var(--font-display,inherit);font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--foreground);opacity:.75}
+.shot-caption ol{margin:0;padding:0;list-style:none}
+.shot-caption li{position:relative;padding-left:.9rem}
+.shot-caption li::before{content:"“";position:absolute;left:0;top:0;font-weight:800;color:var(--primary)}
+.shot-caption li.note::before{content:""}
+.shot-caption li.note{font-style:italic;padding-left:0}
+
+/* Toast (replaces sonner) */
+#toaster{position:fixed;z-index:60;left:50%;bottom:6.5rem;transform:translateX(-50%);display:flex;flex-direction:column;gap:.5rem;pointer-events:none;width:min(92vw,420px)}
+.toast{pointer-events:auto;background:var(--card);color:var(--foreground);border:2px solid var(--border);border-radius:1rem;padding:.85rem 1.1rem;font-weight:600;box-shadow:0 12px 30px -12px rgba(0,0,0,.35);animation:toast-in .25s ease-out}
+.toast.error{border-color:var(--destructive);color:var(--destructive)}
+.toast.success{border-color:var(--mint,#3dd598)}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Demo ribbon in footer */
+.demo-note{opacity:.55;font-size:.75rem;margin-top:.5rem}
+
+/* English labels are longer than Hebrew: keep header items on one line */
+header nav a, header nav span{white-space:nowrap}
+@media (min-width:1024px) and (max-width:1199px){header nav ul a{padding-left:.5rem;padding-right:.5rem}}
