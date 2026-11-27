@@ -1,4 +1,4 @@
-/* Toy B-Click — English demo. Vanilla JS replacement for the original React app.
+/* Toyline — English demo. Vanilla JS replacement for the original React app.
    No analytics, no pixel, no database writes. */
 (function () {
   "use strict";
@@ -152,13 +152,13 @@
       if (!v.consent) err.consent = "Please accept the Privacy Policy";
       fields.forEach(function (f) { setErr(f, err[f]); });
       if (Object.keys(err).length) { toast("Please check the details in the form", "error"); var first = form.querySelector("[aria-invalid=true]"); if (first) first.focus(); return; }
-      var text = ["New inquiry from the Toy B-Click website", "Name: " + v.name, "Phone: " + v.phone, "Email: " + v.email, v.message ? "Message: " + v.message : ""].filter(Boolean).join("\n");
+      var text = ["New inquiry from the Toyline website", "Name: " + v.name, "Phone: " + v.phone, "Email: " + v.email, v.message ? "Message: " + v.message : ""].filter(Boolean).join("\n");
       var w = window.open(waLink(text), "_blank");
       if (w) { try { w.opener = null; } catch (x) {} }
       toast("Thanks! Your details are ready to send — WhatsApp is opening in a new tab. I'll get back to you soon 🎉", "success");
       if (!w) {
         // pop-up blocked: fall back to email
-        location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("New inquiry — Toy B-Click") + "&body=" + encodeURIComponent(text);
+        location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("New inquiry — Toyline") + "&body=" + encodeURIComponent(text);
       }
       form.reset();
     });

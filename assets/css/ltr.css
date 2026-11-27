@@ -1,4 +1,4 @@
-/* LTR mirror helpers + demo-only additions (Toy B-Click English demo) */
+/* LTR mirror helpers + demo-only additions (Toyline English demo) */
 .-left-6{left:calc(var(--spacing) * -6)}
 .-right-4{right:calc(var(--spacing) * -4)}
 .pl-6{padding-left:calc(var(--spacing) * 6)}
@@ -27,3 +27,9 @@
 /* English labels are longer than Hebrew: keep header items on one line */
 header nav a, header nav span{white-space:nowrap}
 @media (min-width:1024px) and (max-width:1199px){header nav ul a{padding-left:.5rem;padding-right:.5rem}}
+
+/* Toyline lockup: wordmark + tagline under it */
+.brand-lockup{display:flex;flex-direction:column;line-height:1}
+.brand-lockup .text-candy{line-height:1.1}
+.brand-tag{margin-top:2px;font-family:var(--font-sans,inherit);font-size:.66rem;font-weight:700;letter-spacing:.01em;color:var(--muted-foreground);white-space:nowrap}
+@media (max-width:359px){.brand-tag{display:none}}
